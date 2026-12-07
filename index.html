@@ -34,6 +34,7 @@
   <meta name="citation_author" content="Stamm, Matthew C.">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS)">
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=pnZvRHgjWk">
   
   <!-- Explicitly reset favicon -->
   <link rel="icon" href="data:,">
@@ -176,47 +177,47 @@
 
             <div class="column has-text-centered" style="margin-top: 15px;">
               <div class="publication-links">
-                <!-- Code Link -->
+                <!-- Paper PDF Link -->
                 <span class="link-block">
-                  <a href="https://github.com/arefazizpour/VFSD-NeurIPS2026" target="_blank"
+                  <a href="https://openreview.net/pdf?id=pnZvRHgjWk" target="_blank" rel="noopener noreferrer"
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
-                    <i class="fab fa-github"></i>
+                    <i class="fas fa-file-pdf"></i>
                   </span>
-                  <span>Code</span>
+                  <span>Paper</span>
                 </a>
               </span>
 
-              <!-- Project Page Link -->
+              <!-- OpenReview Link -->
               <span class="link-block">
-                <a href="https://arefazizpour.github.io/VFSD-NeurIPS2026/" target="_blank"
+                <a href="https://openreview.net/forum?id=pnZvRHgjWk" target="_blank" rel="noopener noreferrer"
                 class="external-link button is-normal is-rounded is-dark">
                 <span class="icon">
-                  <i class="fas fa-globe"></i>
+                  <i class="fas fa-book-open"></i>
                 </span>
-                <span>Project Page</span>
+                <span>OpenReview</span>
               </a>
             </span>
 
-            <!-- Paper Link -->
+            <!-- Code Link -->
             <span class="link-block">
-              <a href="#BibTeX"
+              <a href="https://github.com/arefazizpour/VFSD-NeurIPS2026" target="_blank" rel="noopener noreferrer"
               class="external-link button is-normal is-rounded is-dark">
               <span class="icon">
-                <i class="fas fa-file-pdf"></i>
+                <i class="fab fa-github"></i>
               </span>
-              <span>Paper (Coming Soon)</span>
+              <span>Code</span>
             </a>
           </span>
 
-          <!-- arXiv Link -->
+          <!-- Project Page Link -->
           <span class="link-block">
-            <a href="#BibTeX"
+            <a href="https://arefazizpour.github.io/VFSD-NeurIPS2026/" target="_blank" rel="noopener noreferrer"
             class="external-link button is-normal is-rounded is-dark">
             <span class="icon">
-              <i class="ai ai-arxiv"></i>
+              <i class="fas fa-globe"></i>
             </span>
-            <span>arXiv (Coming Soon)</span>
+            <span>Project Page</span>
           </a>
         </span>
       </div>
@@ -232,7 +233,7 @@
     <div class="container is-max-desktop">
       <div class="hero-body" style="padding-top: 0;">
         <div style="background: #ffffff; padding: 12px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.08);">
-          <img src="static/images/teaser.jpg" alt="VFSD Framework Overview" style="width: 100%; height: auto; border-radius: 8px;">
+          <img src="static/images/teaser.png" alt="VFSD Framework Overview" style="width: 100%; height: auto; border-radius: 8px;">
         </div>
         <h2 class="subtitle has-text-justified" style="margin-top: 20px; font-size: 1.05rem; line-height: 1.6;">
           <strong>Figure 1: Overview of the Video Forensic Self-Description (VFSD) framework.</strong> We model a video scene as a dynamic system and extract <em>temporally distributed forensic microstructures</em>. Two linear convolutional predictors (visual evolution <i>f</i><sub><i>I</i></sub> and motion evolution <i>f</i><sub><i>O</i></sub>) are trained exclusively on real video to model visual and motion evolution. 3D spatio-temporal autoregressive (AR) models fit the resulting prediction residuals to produce compact self-descriptions (VE-FSD &Phi; and ME-FSD <i>Z</i>) that naturally cluster real videos, enabling zero-shot detection via Gaussian Mixture Models (GMMs) and high-accuracy source generator attribution across 35 generative models.
