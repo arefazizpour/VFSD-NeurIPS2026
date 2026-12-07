@@ -1,7 +1,7 @@
 """Video clip loading and metadata dataset for VFSD.
 
-Uses decord when available for fast frame seeking, with a torchvision.io fallback
-for platforms where decord wheels are unavailable.
+Uses decord when available for fast frame seeking, with a PyAV (`av`) fallback
+for cross-platform compatibility (including newer torchvision without `read_video`).
 """
 
 import hashlib
@@ -27,6 +27,38 @@ def video_seed(video_id: str, base_seed: int = 42) -> int:
     """Stable clip seed independent of CSV ordering and Python hash randomization."""
     digest = hashlib.sha256(video_id.replace("\\", "/").encode("utf-8")).digest()
     return base_seed + int.from_bytes(digest[:8], "big")
+
+
+def _load_clip_pyav(
+    video_path: str,
+    num_frames: int,
+    clip_sampling: str,
+    rng: Optional[random.Random],
+) -> torch.Tensor:
+    import av
+
+    with av.open(video_path) as container:
+        stream = container.streams.video[0]
+        if clip_sampling == "first":
+            frames = []
+            for frame in container.decode(stream):
+                frames.append(torch.from_numpy(frame.to_ndarray(format="rgb24")))
+                if len(frames) >= num_frames:
+                    break
+            if len(frames) < num_frames:
+                raise ValueError(f"Video has {len(frames)} frames but num_frames={num_frames}: {video_path}")
+            return torch.stack(frames, dim=0).float().permute(3, 0, 1, 2)
+
+        all_frames = [
+            torch.from_numpy(frame.to_ndarray(format="rgb24"))
+            for frame in container.decode(stream)
+        ]
+        total_frames = len(all_frames)
+        if total_frames < num_frames:
+            raise ValueError(f"Video has {total_frames} frames but num_frames={num_frames}: {video_path}")
+        generator = rng if rng is not None else random.Random(42)
+        start = generator.randint(0, total_frames - num_frames)
+        return torch.stack(all_frames[start : start + num_frames], dim=0).float().permute(3, 0, 1, 2)
 
 
 def load_video_clip(
@@ -60,19 +92,7 @@ def load_video_clip(
         frames = vr.get_batch(list(range(start, start + num_frames))).float()
         return frames.permute(3, 0, 1, 2)
 
-    from torchvision.io import read_video
-
-    video, _, _ = read_video(video_path, pts_unit="sec", output_format="THWC")
-    total_frames = int(video.shape[0])
-    if total_frames < num_frames:
-        raise ValueError(f"Video has {total_frames} frames but num_frames={num_frames}: {video_path}")
-    if clip_sampling == "first":
-        start = 0
-    else:
-        generator = rng if rng is not None else random.Random(42)
-        start = generator.randint(0, total_frames - num_frames)
-    frames = video[start : start + num_frames].float()
-    return frames.permute(3, 0, 1, 2)
+    return _load_clip_pyav(video_path, num_frames, clip_sampling, rng)
 
 
 class VideoDataset(Dataset):

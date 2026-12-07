@@ -46,7 +46,7 @@ pip install -r requirements.txt
 uv sync
 ```
 
-*(Optional: install `decord` on Linux x86_64 for faster video seeking; otherwise `torchvision.io` is used automatically.)*
+*(Optional: install `decord` on Linux x86_64 for faster video seeking; otherwise `av` (PyAV) is used automatically.)*
 
 ### 2. Run the End-to-End Zero-Shot Demo
 
