@@ -81,7 +81,9 @@ python3 tests/test_end_to_end.py
 
 ---
 
-## 📊 Reproducing Paper Results
+## 📊 Running on Custom Datasets
+
+> **Dataset Availability:** The full real and synthetic video datasets used in the paper (Moments-in-Time, Video-ACID, GenVideo, and 35 generative models) are not distributed in this repository due to licensing and storage constraints. Only the 8 sample clips in `samples/videos/` are bundled for the quickstart demo. The commands below show how to run the VFSD detection, source attribution, and predictor training pipelines on your own video datasets.
 
 ### Metadata CSV Format
 
@@ -94,19 +96,19 @@ video_path,generator,label
 /path/to/runway_video_001.mp4,runway,fake
 ```
 
-### Protocol A: Zero-Shot Detection (Tables 1, 2, 4, 5 & Appendix D)
+### Protocol A: Zero-Shot Detection
 
-1. Copy and edit `configs/paper.yaml` with paths to your real train (1,000 videos from MIT / Video-ACID / GenVideo), disjoint real test (1,000 videos), and fake test splits.
+1. Copy and edit `configs/paper.yaml` with paths to your real training split (recommended: 1,000+ real videos), disjoint real test split, and synthetic test split.
 2. Run the full pipeline:
 
 ```bash
 bash scripts/run_pipeline.sh configs/paper.yaml
 ```
 
-To run individual stages, **Table 5** anomaly detector ablations (`--detector-type gmm|ocsvm|iforest`), or **Appendix D** target-domain threshold recalibration (`--ve-real-calibration-dir` / `--me-real-calibration-dir`):
+To run individual stages, switch anomaly detectors (`--detector-type gmm|ocsvm|iforest`), or calibrate the threshold on a separate target-domain real split (`--ve-real-calibration-dir` / `--me-real-calibration-dir`):
 
 ```bash
-# Fit real-only detector (GMM with M=10, or ocsvm / iforest for Table 5)
+# Fit real-only detector (GMM with M=10, or ocsvm / iforest)
 python3 src/fit_detector.py \
   --ve-real-train-dir outputs/paper_eval/descriptors/ve_real_train \
   --me-real-train-dir outputs/paper_eval/descriptors/me_real_train \
@@ -127,9 +129,9 @@ python3 src/score_batch.py \
   --output-csv outputs/paper_eval/detection_results.csv
 ```
 
-### Protocol B: Source Generator Attribution (Table 3)
+### Protocol B: Source Generator Attribution
 
-Organize extracted descriptors into one subdirectory per source class (e.g., `real/`, `sora/`, `runway/`, `luma/`, `cogvideox/`, `midjourney/`, `mochi/`), then evaluate **Linear SVM ($C=1.0$)** and **KNN ($K=5$)** with a stratified 80%/20% split:
+Organize extracted descriptors into one subdirectory per source class (e.g., `real/`, `generator_a/`, `generator_b/`, ...), then evaluate **Linear SVM ($C=1.0$)** and **KNN ($K=5$)** with a stratified 80%/20% split:
 
 ```bash
 python3 src/evaluate_attribution.py \
@@ -145,19 +147,19 @@ python3 src/evaluate_attribution.py \
 
 *(Pre-split train/test directories are also supported via `--ve-train-dir`, `--ve-test-dir`, `--me-train-dir`, `--me-test-dir`; `--norm l2` selects per-branch $\ell_2$-normalization.)*
 
-### Retraining the Linear Predictors from Scratch (Section 3.2 / Appendix A)
+### Training the Linear Predictors from Scratch
 
 ```bash
 # Train VE-FSD predictor (RAFT-large, MSE loss)
 python3 src/train_predictors.py \
   --predictor ve-fsd \
-  --train-csv path/to/mit_real_train_5000.csv \
+  --train-csv path/to/real_train.csv \
   --output checkpoints/ve_predictor_retrained.pt
 
 # Train ME-FSD predictor (RAFT-small, L=1, L1 loss)
 python3 src/train_predictors.py \
   --predictor me-fsd \
-  --train-csv path/to/mit_real_train_5000.csv \
+  --train-csv path/to/real_train.csv \
   --output checkpoints/me_predictor_retrained.pt
 ```
 
@@ -165,7 +167,7 @@ python3 src/train_predictors.py \
 
 ## 📝 Implementation Notes
 
-To maximize clarity and reproducibility, we note a few exact details of the released checkpoints and evaluation pipeline:
+Key details of the released checkpoints and evaluation pipeline:
 
 - **Released predictor checkpoints:** `checkpoints/ve_predictor.pt` and `checkpoints/me_predictor.pt` contain the exact linear convolution weights trained on Moments-in-Time real videos (stripped of frozen `torchvision` RAFT weights and optimizer states, verified bit-for-bit identical to the original checkpoints). Specifically, `ve_predictor.pt` uses `RAFT-large` (MSE loss, $5 \to 3$ channels), and `me_predictor.pt` uses `RAFT-small` with $L = 1$ past flow field (L1 loss, $2 \to 2$ channels), yielding 5 motion residual frames from a $T = 7$ frame clip for $K_O = 3$ 3D AR fitting.
 - **Score fusion:** `score_batch.py` reports:
