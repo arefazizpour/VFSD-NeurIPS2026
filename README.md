@@ -83,8 +83,6 @@ python3 tests/test_end_to_end.py
 
 ## 📊 Running on Custom Datasets
 
-> **Dataset Availability:** The full real and synthetic video datasets used in the paper (Moments-in-Time, Video-ACID, GenVideo, and 35 generative models) are not distributed in this repository due to licensing and storage constraints. Only the 8 sample clips in `samples/videos/` are bundled for the quickstart demo. The commands below show how to run the VFSD detection, source attribution, and predictor training pipelines on your own video datasets.
-
 ### Metadata CSV Format
 
 Prepare disjoint splits (`real_train.csv`, `real_test.csv`, `fake_test.csv`) with columns:
