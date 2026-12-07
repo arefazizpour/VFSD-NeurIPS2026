@@ -1,0 +1,5 @@
+video_path,generator,label
+samples/videos/real_01_gopro.mp4,real,real
+samples/videos/real_02_canon.mov,real,real
+samples/videos/real_03_nikon.mov,real,real
+samples/videos/real_04_nikon.mov,real,real

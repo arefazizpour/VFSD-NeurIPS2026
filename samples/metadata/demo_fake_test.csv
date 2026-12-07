@@ -1,0 +1,5 @@
+video_path,generator,label
+samples/videos/fake_sora_01.mp4,sora,fake
+samples/videos/fake_runway_01.mp4,runway,fake
+samples/videos/fake_luma_01.mp4,luma,fake
+samples/videos/fake_cogvideox_01.mp4,cogvideox,fake

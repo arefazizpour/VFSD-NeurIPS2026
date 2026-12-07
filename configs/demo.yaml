@@ -1,0 +1,40 @@
+# True zero-shot generalization demo using the pretrained 10-component Video-ACID GMM
+# (trained on 1,000 Video-ACID real training videos, 20% held-out calibration).
+# None of the bundled sample test videos were seen during predictor or GMM training.
+
+device: auto
+
+checkpoints:
+  ve: checkpoints/ve_predictor.pt
+  me: checkpoints/me_predictor.pt
+  detector: checkpoints/detector_videoacid_gmm10.joblib
+
+metadata:
+  real_test_csv: samples/metadata/demo_real_test.csv
+  fake_csv: samples/metadata/demo_fake_test.csv
+
+run:
+  output_root: outputs/demo_run
+  prefix_ve: ve
+  prefix_me: me
+
+extract:
+  num_frames: 7
+  clip_sampling: first
+  max_resolution: null          # Avoid pre-downscaling before RAFT (matches paper extraction)
+  crop_size: 512
+  kernel_size: 11
+  temporal_kernel_size: 3
+  num_scales: 1
+  init_lr: 1.0e-5
+  max_iter: 1
+  patience: 5
+  eps: 1.0e-5
+  oom_retries: 2
+  oom_resolution_backoff: 0.75
+
+eval:
+  detector_type: gmm
+  n_components: 10
+  threshold_percentile: 95.0
+  output_csv: detection_results.csv

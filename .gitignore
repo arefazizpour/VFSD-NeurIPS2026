@@ -1,0 +1,28 @@
+# Runtime outputs & descriptors
+outputs/
+descriptors/
+results/
+*.npy
+*.npz
+*.joblib
+!checkpoints/*.joblib
+
+# Full Lightning checkpoints (compact checkpoints/*.pt and pretrained detector are tracked)
+*.ckpt
+
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+*.log

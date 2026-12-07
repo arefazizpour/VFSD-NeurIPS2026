@@ -1,0 +1,40 @@
+# Paper-default evaluation configuration (NeurIPS 2026 Oral).
+# Replace metadata CSV paths with your real train (1,000+ videos), disjoint real test,
+# and fake test splits before running scripts/run_pipeline.sh.
+
+device: auto
+
+checkpoints:
+  ve: checkpoints/ve_predictor.pt
+  me: checkpoints/me_predictor.pt
+
+metadata:
+  real_train_csv: path/to/real_train.csv
+  real_test_csv: path/to/real_test.csv
+  fake_csv: path/to/fake_test.csv
+
+run:
+  output_root: outputs/paper_eval
+  prefix_ve: ve
+  prefix_me: me
+
+extract:
+  num_frames: 7
+  clip_sampling: first          # "first" (Appendix A) or "seeded" (deterministic random clip)
+  max_resolution: null          # Pass native resolution to RAFT (matches paper; OOM retry still backs off)
+  crop_size: 512                # Resize shorter edge to 512 + CenterCrop(512) on residuals
+  kernel_size: 11               # Spatial AR window |A| = 11
+  temporal_kernel_size: 3       # Temporal AR depth K = 3 (362-D descriptor)
+  num_scales: 1
+  init_lr: 1.0e-5
+  max_iter: 1
+  patience: 5
+  eps: 1.0e-5
+  oom_retries: 2
+  oom_resolution_backoff: 0.75
+
+eval:
+  detector_type: gmm            # Options: gmm, ocsvm, iforest (Table 5 ablation)
+  n_components: 10              # M = 10 full-covariance GMM components
+  threshold_percentile: 95.0    # Real-only P95 anomaly threshold (Appendix D)
+  output_csv: detection_results.csv
