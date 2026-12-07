@@ -6,7 +6,7 @@ Official PyTorch implementation of the paper:
 
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://arefazizpour.github.io/VFSD-NeurIPS2026/)
 [![Conference](https://img.shields.io/badge/NeurIPS-2026%20Oral-red.svg)](https://neurips.cc/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
 **Authors:** [Aref Azizpour](https://arefazizpour.github.io/)<sup>1</sup>, Tai D. Nguyen<sup>1</sup>, Matthew C. Stamm<sup>1</sup>  
 <sup>1</sup>Department of Electrical and Computer Engineering, Drexel University
