@@ -44,6 +44,7 @@ pip install -r requirements.txt
 
 # Or with uv
 uv sync
+source .venv/bin/activate   # or prefix commands below with `uv run`
 ```
 
 *(Optional: install `decord` on Linux x86_64 for faster video seeking; otherwise `av` (PyAV) is used automatically.)*
