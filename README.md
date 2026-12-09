@@ -9,7 +9,7 @@ Official PyTorch implementation of the paper:
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
 **Authors:** [Aref Azizpour](https://arefazizpour.github.io/)<sup>1</sup>, Tai D. Nguyen<sup>1</sup>, Matthew C. Stamm<sup>1</sup>  
-<sup>1</sup>Department of Electrical and Computer Engineering, Drexel University
+<sup>1</sup>Drexel University
 
 ---
 
